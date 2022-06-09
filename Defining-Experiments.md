@@ -20,7 +20,7 @@ As no runs are defined, this experiment currently does nothing.
 A run defines the command to be run and the environment in which it runs it.
 A minimal run is a Python [dataclass](https://docs.python.org/3/library/dataclasses.html) that can be defined as follows:
 ```python
-RunDef(id="run_id", experiment_name=self.name, cmd=["echo", "Hello world!"], cluster="example_local")
+run = RunDef(id="run1", experiment_name=self.name, cmd=["echo", "Hello world!"], cluster="example_local")
 ```
 - `id` must be unique inside of an experiment. This allows the same run to be updated (e.g. to change some parameters). The `id` also determines the working directory of the run, which will be created automatically in `{work_dir}/{experiment_name}/{id}`.
 - `experiment_name` must be set to the parent experiment name (this is an unfortunate limitation of the current interface).
@@ -29,4 +29,20 @@ RunDef(id="run_id", experiment_name=self.name, cmd=["echo", "Hello world!"], clu
 All properties of the RunDef can be read/set using the dot-notation (as the RunDef is a dataclass)
 
 ### Parametrized Runs
-Instead of defining parameters via `cmd`, one 
+Instead of defining parameters via `cmd`, you can define the `parameters` dictionary:
+```python
+run.parameters["key1"] = "value1"
+run.parameters["work-dir"] = self.path / "outputs"
+```
+Per default, the parameters are appended to the `cmd` in argparse format, e.g.
+```bash
+echo "Hello world!" --key1 value1 --work-dir /home/user/juq_work/unique_experiment_name/run1/outputs
+```
+An alternative format is available by setting `run.parameter_format='eq'`, which gives
+```bash
+echo "Hello world!" key1=value1 work-dir=/home/user/juq_work/unique_experiment_name/run1/outputs
+```
+
+### Run Paths
+Observe that you have access to the run-specific work directory via `self.path` and the run-specific log directory via `self.log_path`. 
+These paths can be created like pathlib's [pathlib.Path](https://docs.python.org/3/library/pathlib.html) using the `/` operator, but should be considered abstract, i.e. the path is resolved only during run-time.
