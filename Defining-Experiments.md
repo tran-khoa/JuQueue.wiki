@@ -81,7 +81,7 @@ base_run = RunDef.create_abstract(
             cluster="cluster_name",
             cmd=["python3", "~/nn/train.py"],
             parameters={
-                "param1": "value1"
+                "model": "transformer-base"
             }
         )
 ```
