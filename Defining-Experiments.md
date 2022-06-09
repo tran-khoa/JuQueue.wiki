@@ -70,7 +70,7 @@ class Experiment(ExperimentDef):
 
 ### Run Paths
 Observe that you have access to the run-specific work directory via `self.path` and the run-specific log directory via `self.log_path`. 
-These paths can be created like pathlib's [pathlib.Path](https://docs.python.org/3/library/pathlib.html) using the `/` operator, but should be considered abstract, i.e. the path is resolved only during run-time.
+These paths can be constructed as [pathlib.Path](https://docs.python.org/3/library/pathlib.html)s using the `/` operator, but should be considered abstract, i.e. the actual path is resolved only during run-time.
 
 ### Abstract Runs
 Often, runs share a common set of parameters and differ only in a few. In that case, an abstract run should be created with all the common parameters.
