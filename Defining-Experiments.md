@@ -49,7 +49,7 @@ For example, we can create a new experiment
 
 ```python
 
-from juqueue import ExperimentDef, RunDef, ExecutorDef
+from juqueue import ExperimentDef, RunDef
 
 from .prev_experiment import Experiment as PrevExperiment
 
@@ -79,10 +79,7 @@ Often, runs share a common set of parameters and differ only in a few. In that c
 base_run = RunDef.create_abstract(
             experiment_name=self.name,
             cluster="cluster_name",
-            cmd=["python3", "-c",
-                 "import torch; import torchvision; print(torch.version.cuda);import os;"
-                 "print(os.environ.get('CUDA_VISIBLE_DEVICES', 'not set'));",
-                 "print(sys.argv)"],
+            cmd=["python3", "~/nn/train.py"],
             parameters={
                 "param1": "value1"
             }
