@@ -1,4 +1,4 @@
-# Defining Experiments
+
 
 A minimal experiment is defined as
 ```python
