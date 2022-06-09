@@ -13,4 +13,16 @@ class Experiment(ExperimentDef):
     def runs(self):
         return []
 ```
+and should be located in `{def_dir}/experiments`.
 As no runs are defined, this experiment currently does nothing.
+
+## Defining Runs
+A run defines the command to be run and the environment in which it runs it.
+A minimal run is defined as
+```python
+RunDef(id="run_id", experiment_name=self.name, cmd=["echo", "Hello world!"], cluster="example_local")
+```
+- `id` must be unique inside of an experiment. This allows the same run to be updated (e.g. to change some parameters). The `id` also determines the working directory of the run, which will be created automatically in `{work_dir}/{experiment_name}/{id}`.
+- `experiment_name` must be set to the parent experiment name (this is an unfortunate limitation of the current interface).
+- `cmd` is the executed command as a list of parameters. JuQueue takes care of e.g. quoting paths with spaces via `shlex`.
+- `cluster` is the name of the cluster the run should be executed on, as defined in `{def_dir}/clusters.yaml`
