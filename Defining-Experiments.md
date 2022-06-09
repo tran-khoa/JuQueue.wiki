@@ -98,3 +98,21 @@ for lr in (0.01, 0.001, 0.0001):
     runs.append(run)
 return runs
 ```
+
+## Defining executors
+Per default, any RunDef has a default executor definition `run.executor`. The executor can be modified via `run.executor.key` or by creating a new executor definition:
+
+```python
+exec = ExecutorDef(venv="~/.virtualenvs/env1", cuda=True)
+run.executor = exec
+
+# or
+run.executor.env["DEBUG"] = 0
+```
+
+These options can be overridden:
+- `env`: Dictionary, defining further environment variables
+- `python_search_path`: List of paths appended to the `PYTHONPATH` environment variable
+- `venv`: Path to a python virtual environment
+- `prepend_script`: List of commands executed prior to the run command, e.g. `module load Python`
+- `cuda`: If True, `CUDA_VISIBLE_DEVICES` will be set according to the slot [in a later version: slots] used on the node.
