@@ -1,5 +1,3 @@
-# Defining Clusters
-
 Clusters are defined in the `clusters.yaml` file, located in the definitions directory (`--def-dir`).
 A cluster is defined as follows
 
