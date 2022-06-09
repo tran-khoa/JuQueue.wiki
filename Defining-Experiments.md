@@ -31,16 +31,38 @@ All properties of the RunDef can be read/set using the dot-notation (as the RunD
 ### Parametrized Runs
 Instead of defining parameters via `cmd`, you can define the `parameters` dictionary:
 ```python
-run.parameters["key1"] = "value1"
+run.parameters["key1"] = [42]
 run.parameters["work-dir"] = self.path / "outputs"
 ```
 Per default, the parameters are appended to the `cmd` in argparse format, e.g.
 ```bash
-echo "Hello world!" --key1 value1 --work-dir /home/user/juq_work/unique_experiment_name/run1/outputs
+echo "Hello world!" --key1 "[42]" --work-dir /home/user/juq_work/unique_experiment_name/run1/outputs
 ```
 An alternative format is available by setting `run.parameter_format='eq'`, which gives
 ```bash
-echo "Hello world!" key1=value1 work-dir=/home/user/juq_work/unique_experiment_name/run1/outputs
+echo "Hello world!" "key1=[42]" "work-dir=/home/user/juq_work/unique_experiment_name/run1/outputs"
+```
+
+#### Using previous definitions
+A possible use-case for parametrized runs is post-processing or fine-tuning previous runs.
+For example, we can create a new experiment
+
+```python
+
+from juqueue import ExperimentDef, RunDef, ExecutorDef
+
+from .prev_experiment import Experiment as PrevExperiment
+
+class Experiment(ExperimentDef):
+    @property
+    def name(self):
+        return "unique_experiment_name"
+    @property
+    def runs(self):
+        runs = []
+        for prev_run in PrevExperiment().runs:
+            runs.append(RunDef(id=f"{prev_run.id}.postprocess", experiment_name=self.name, cmd=["postprocess.sh", prev_run.parameters['work-dir'] / "checkpoint.pt", cluster="example_local"))
+        return runs
 ```
 
 ### Run Paths
