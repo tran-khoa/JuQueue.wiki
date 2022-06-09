@@ -18,7 +18,7 @@ As no runs are defined, this experiment currently does nothing.
 
 ## Defining Runs
 A run defines the command to be run and the environment in which it runs it.
-A minimal run is defined as
+A minimal run is a Python [dataclass](https://docs.python.org/3/library/dataclasses.html) that can be defined as follows:
 ```python
 RunDef(id="run_id", experiment_name=self.name, cmd=["echo", "Hello world!"], cluster="example_local")
 ```
@@ -26,3 +26,7 @@ RunDef(id="run_id", experiment_name=self.name, cmd=["echo", "Hello world!"], clu
 - `experiment_name` must be set to the parent experiment name (this is an unfortunate limitation of the current interface).
 - `cmd` is the executed command as a list of parameters. JuQueue takes care of e.g. quoting paths with spaces via `shlex`.
 - `cluster` is the name of the cluster the run should be executed on, as defined in `{def_dir}/clusters.yaml`
+All properties of the RunDef can be read/set using the dot-notation (as the RunDef is a dataclass)
+
+### Parametrized Runs
+Instead of defining parameters via `cmd`, one 
