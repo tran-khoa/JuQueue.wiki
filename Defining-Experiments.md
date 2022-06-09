@@ -61,7 +61,10 @@ class Experiment(ExperimentDef):
     def runs(self):
         runs = []
         for prev_run in PrevExperiment().runs:
-            runs.append(RunDef(id=f"{prev_run.id}.postprocess", experiment_name=self.name, cmd=["postprocess.sh", prev_run.parameters['work-dir'] / "checkpoint.pt", cluster="example_local"))
+            runs.append(RunDef(id=f"{prev_run.id}.postprocess", 
+                experiment_name=self.name, 
+                cmd=["postprocess.sh", prev_run.parameters['work-dir'] / "checkpoint.pt", 
+                cluster="example_local"))
         return runs
 ```
 
