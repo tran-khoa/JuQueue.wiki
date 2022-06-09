@@ -71,3 +71,30 @@ class Experiment(ExperimentDef):
 ### Run Paths
 Observe that you have access to the run-specific work directory via `self.path` and the run-specific log directory via `self.log_path`. 
 These paths can be created like pathlib's [pathlib.Path](https://docs.python.org/3/library/pathlib.html) using the `/` operator, but should be considered abstract, i.e. the path is resolved only during run-time.
+
+### Abstract Runs
+Often, runs share a common set of parameters and differ only in a few. In that case, an abstract run should be created with all the common parameters.
+
+```python
+base_run = RunDef.create_abstract(
+            experiment_name=self.name,
+            cluster="cluster_name",
+            cmd=["python3", "-c",
+                 "import torch; import torchvision; print(torch.version.cuda);import os;"
+                 "print(os.environ.get('CUDA_VISIBLE_DEVICES', 'not set'));",
+                 "print(sys.argv)"],
+            parameters={
+                "param1": "value1"
+            }
+        )
+```
+
+You may not return an abstract run. Instead, use `base_run.fork(new_run_id)` to create a new run. For example
+```python
+runs = []
+for lr in (0.01, 0.001, 0.0001):
+    run = base_run.fork()
+    run.parameters["lr"] = lr
+    runs.append(run)
+return runs
+```
