@@ -1,5 +1,30 @@
 ## Setting up the definitions
-WIP
+1. Create a definitions directory, e.g. `mkdir -p $PROJECT/juq_def/experiments`.
+2. Create the cluster definitions at `$PROJECT/juq_def/clusters.yaml`, e.g.
+```yaml
+jureca_cpu:
+  type: slurm
+  cores: 128
+  memory: 500G
+  num_slots: 128
+  project: [PROJECT]  # set project here
+  queue: dc-cpu
+  scheduler_options:
+    interface: ib0
+  walltime: "24:00:00"
+jureca_gpu:
+  type: slurm
+  cores: 128
+  memory: 500G
+  max_jobs: 10
+  num_slots: 4
+  project: [PROJECT]  # set project here
+  queue: dc-gpu
+  scheduler_options:
+    interface: ib0
+  walltime: "24:00:00"
+  job_extra: ['--gres=gpu:4']
+```
 
 ## Setting up JuQueue
 - On `jurecaXX` login node
@@ -12,4 +37,14 @@ WIP
    - Instead, we use a unix socket.
 - On your local machine
 1. `ssh -N -L 51234:/run/user/[YOUR UID]/juqueue.sock jurecaXX`
-2. The controls can be reached via `localhost:51234
+2. The controls can be reached via `localhost:51234`
+
+## Loading modules in your runs
+You can load modules by modifying your executor, e.g.
+```python
+run = RunDef(...)
+run.executor.prepend_script=[
+    "module load Python/3.9.6",
+    "module load PyTorch/1.11-CUDA-11.5",
+]
+```
