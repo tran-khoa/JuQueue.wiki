@@ -27,6 +27,10 @@ Work in progress and potentially unstable.
     - Then 3 nodes are cancelled (along with the runs) and rescheduled to the remaining node. 
 
 ## Installation
+### Using pip
+```bash 
+pip install juqueue
+```
 ### From source
 ```bash
 git clone https://github.com/tran-khoa/JuQueue juqueue
@@ -36,21 +40,12 @@ pip install -e .
 # (optional) Start with example definitions
 cp -r example_defs ~/defs
 ```
-### Via pip
-```bash 
-pip install juqueue
-```
 
 ## Usage
 ```bash
 juqueue --def-dir [PATH] --work-dir [PATH]
 ```
 
-A minimal user interface is offered at [localhost:51234](http://localhost:51234).
-For more advanced usage, JuQueue can be controlled via FastAPI's interactive docs 
-available at [localhost:51234/docs](http://localhost:51234/docs).
+JuQueue can be controlled by opening [localhost:51234](http://localhost:51234) in your browser (The [JURECA Guide](https://github.com/tran-khoa/JuQueue/wiki/JURECA-Guide#setting-up-juqueue) provides an example on how to forward the port from a login node to your local computer).
 
-## Documentation
-For now, refer to the examples in [example_defs/](./example_defs) and FastAPI's docs,
-available at [localhost:51234/docs](http://localhost:51234/docs)
-or [localhost:51234/redoc](http://localhost:51234/redoc).
+For more advanced usage, JuQueue implements OpenAPI via FastAPI, [localhost:51234/docs](http://localhost:51234/docs) or [localhost:51234/redoc](http://localhost:51234/redoc]) provide further documentation.
