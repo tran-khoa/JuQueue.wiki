@@ -37,7 +37,7 @@ jureca_gpu:
    - `--port -1` disables access via the default port 51234 (which would allow other users to access the panel)
    - Instead, we use a unix socket.
 - On your local machine
-1. `ssh -N -L 51234:/run/user/[YOUR UID]/juqueue.sock jurecaXX`
+1. `ssh -N -L 51234:/run/user/[YOUR UID]/juqueue.sock [USERNAME]@jurecaXX.fz-juelich.de`
 2. The controls can be reached via `localhost:51234` in a browser.
 
 ## Loading modules in your runs
