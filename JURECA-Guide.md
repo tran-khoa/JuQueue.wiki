@@ -6,6 +6,7 @@ jureca_cpu:
   type: slurm
   cores: 128
   memory: 500G
+  max_jobs: 128
   num_slots: 128
   project: [PROJECT]  # set project here
   queue: dc-cpu
@@ -16,7 +17,7 @@ jureca_gpu:
   type: slurm
   cores: 128
   memory: 500G
-  max_jobs: 10
+  max_jobs: 4
   num_slots: 4
   project: [PROJECT]  # set project here
   queue: dc-gpu
@@ -37,7 +38,7 @@ jureca_gpu:
    - Instead, we use a unix socket.
 - On your local machine
 1. `ssh -N -L 51234:/run/user/[YOUR UID]/juqueue.sock jurecaXX`
-2. The controls can be reached via `localhost:51234`
+2. The controls can be reached via `localhost:51234` in a browser.
 
 ## Loading modules in your runs
 You can load modules by modifying your executor, e.g.
